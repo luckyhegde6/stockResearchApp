@@ -5,9 +5,9 @@ Prioritized backlog. Items are not claims of existing functionality.
 ## P0 — correctness
 
 - [x] Add CI for version:check and test:all.
-- [ ] Keep CLI/operating docs synchronized with package.json.
-- [ ] Expand regression coverage for readiness edge cases.
-- [ ] Keep TradingView route tests synchronized with configured surfaces.
+- [x] Keep CLI/operating docs synchronized with package.json.
+- [x] Expand regression coverage for readiness edge cases.
+- [x] Keep TradingView route tests synchronized with configured surfaces.
 
 ## P1 — data export / reporting
 

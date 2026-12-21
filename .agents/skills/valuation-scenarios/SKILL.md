@@ -1,3 +1,8 @@
+---
+name: valuation-scenarios
+description: Build deterministic bull, base, and bear valuation scenarios from sourced inputs, explicit assumptions, sensitivity analysis, and invalidation conditions.
+---
+
 # Skill: Valuation Scenarios
 
 1. State the valuation model and why it fits available evidence.

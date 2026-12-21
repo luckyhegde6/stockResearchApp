@@ -1,3 +1,8 @@
+---
+name: what-changed
+description: Compare two completed research runs for the same canonical NSE symbol and produce a structured, evidence-linked diff with period comparability checks.
+---
+
 # Skill: What Changed
 
 Compare two completed runs for the same canonical symbol.

@@ -43,6 +43,7 @@ const TEST_SUITES = [
   'scripts/test-tradingview-ui-confirmation.ts',
   'scripts/test-tradingview-ui-surface-routing.ts',
   'scripts/test-tradingview-ui-direct-pages.ts',
+  'scripts/test-cli-docs-sync.ts',
 ];
 
 interface TestResult {

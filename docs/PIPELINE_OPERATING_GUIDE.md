@@ -71,10 +71,15 @@ Important: research:full is currently an alias of research; it is not a combined
 ~~~powershell
 npm run ingest -- ITC
 npm run prompt -- ITC
+npm run prepare:analysis -- ITC
+npm run evidence:pack -- ITC
 npm run evidence:quality -- ITC
 npm run source:health -- ITC
-npm run test:analysis-readiness -- ITC
+npm run stock:evidence -- ITC
+npm run agents:inspect -- ITC
+npm run agents:audit -- ITC
 npm run research:tradingview -- ITC
+npm run tradingview:ui -- ITC
 npm run research:news -- ITC
 ~~~
 
@@ -102,11 +107,21 @@ The dashboard is a thin local API/UI over the existing CLI and filesystem. GitHu
 
 ~~~powershell
 npm run version:check
+npm run typecheck
 npm run playwright:doctor
 npm run markitdown:doctor
 npm run tradingview-doctor
 npm run source:doctor
+npm run sheets:doctor
 npm run test:all
+~~~
+
+## Google Sheets export
+
+~~~powershell
+npm run sheets:doctor
+npm run sheets:export -- research ITC
+npm run sheets:export -- analysis ITC
 ~~~
 
 ## Failure interpretation

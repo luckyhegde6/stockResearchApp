@@ -1,3 +1,8 @@
+---
+name: strategy-review
+description: Review trading strategies and backtests for lookahead leakage, repainting, survivorship bias, out-of-sample evaluation, costs/slippage, and risk metrics.
+---
+
 # Skill: Strategy Review
 
 Before accepting a strategy/backtest:

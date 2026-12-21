@@ -1,3 +1,8 @@
+---
+name: stock-research
+description: Run and structure NSE-first Indian equity research using deterministic CLI artifacts, canonical evidence, explicit calculations, and readiness validation.
+---
+
 # Skill: Stock Research
 
 1. Resolve the symbol through the existing NSE workflow.
