@@ -1,36 +1,46 @@
 import assert from 'node:assert/strict';
+import { RESEARCH_CONFIG } from '../src/lib/research-config.js';
 import {
   buildTradingViewInstrument,
   buildTradingViewSurfaceUrl,
+  TRADINGVIEW_SURFACE_PATHS,
+  type TradingViewUiSurface,
 } from '../src/lib/tradingview-url.js';
 
-const symbols=['ITC','RELIANCE','HDFCBANK','M&M'];
-const surfaces=['forecast','news','documents','seasonals','community'] as const;
+const symbols = ['ITC', 'RELIANCE', 'HDFCBANK', 'M&M'];
+const configuredSurfaces = RESEARCH_CONFIG.tradingViewUiSurfaces as TradingViewUiSurface[];
+
+assert.ok(configuredSurfaces.length > 0, 'RESEARCH_CONFIG.tradingViewUiSurfaces must not be empty');
+for (const surface of configuredSurfaces) {
+  assert.ok(
+    surface in TRADINGVIEW_SURFACE_PATHS,
+    `Configured TradingView surface "${surface}" must exist in TRADINGVIEW_SURFACE_PATHS`,
+  );
+}
+
+const allKnownSurfaces = Object.keys(TRADINGVIEW_SURFACE_PATHS) as TradingViewUiSurface[];
 
 for (const symbol of symbols) {
-  const instrument=buildTradingViewInstrument(symbol,'NSE');
+  const instrument = buildTradingViewInstrument(symbol, 'NSE');
   assert.equal(instrument.tvSymbol, 'NSE:' + symbol);
   assert.equal(instrument.chartUrl, 'https://in.tradingview.com/chart/?symbol=' + encodeURIComponent('NSE:' + symbol));
 
-  for (const surface of surfaces) {
-    const url=new URL(buildTradingViewSurfaceUrl(symbol,'NSE',surface));
-    assert.equal(url.hostname,'in.tradingview.com');
+  for (const surface of allKnownSurfaces) {
+    const url = new URL(buildTradingViewSurfaceUrl(symbol, 'NSE', surface));
+    assert.equal(url.hostname, 'in.tradingview.com');
     assert.ok(url.pathname.startsWith('/symbols/NSE-'));
-    assert.ok(url.pathname.endsWith('/' + surfacePath(surface) + '/'));
+    assert.ok(url.pathname.endsWith('/' + TRADINGVIEW_SURFACE_PATHS[surface] + '/'));
     assert.ok(url.pathname.includes('/NSE-' + encodeURIComponent(symbol) + '/'));
   }
 }
 
-function surfacePath(surface: typeof surfaces[number]): string {
-  return surface === 'forecast' ? 'forecast-price-target' : surface;
+const itc = buildTradingViewInstrument('ITC', 'NSE');
+assert.equal(itc.chartUrl, 'https://in.tradingview.com/chart/?symbol=NSE%3AITC');
+for (const surface of configuredSurfaces) {
+  assert.equal(
+    buildTradingViewSurfaceUrl('ITC', 'NSE', surface),
+    `https://in.tradingview.com/symbols/NSE-ITC/${TRADINGVIEW_SURFACE_PATHS[surface]}/`,
+  );
 }
 
-const itc=buildTradingViewInstrument('ITC','NSE');
-assert.equal(itc.chartUrl,'https://in.tradingview.com/chart/?symbol=NSE%3AITC');
-assert.equal(buildTradingViewSurfaceUrl('ITC','NSE','news'),'https://in.tradingview.com/symbols/NSE-ITC/news/');
-assert.equal(buildTradingViewSurfaceUrl('ITC','NSE','documents'),'https://in.tradingview.com/symbols/NSE-ITC/documents/');
-assert.equal(buildTradingViewSurfaceUrl('ITC','NSE','seasonals'),'https://in.tradingview.com/symbols/NSE-ITC/seasonals/');
-assert.equal(buildTradingViewSurfaceUrl('ITC','NSE','community'),'https://in.tradingview.com/symbols/NSE-ITC/community/');
-assert.equal(buildTradingViewSurfaceUrl('ITC','NSE','forecast'),'https://in.tradingview.com/symbols/NSE-ITC/forecast-price-target/');
-
-console.log(JSON.stringify({ok:true,symbols,surfaces},null,2));
+console.log(JSON.stringify({ ok: true, symbols, configuredSurfaces, allKnownSurfaces }, null, 2));

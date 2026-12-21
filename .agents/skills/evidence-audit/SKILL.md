@@ -1,3 +1,8 @@
+---
+name: evidence-audit
+description: Audit stock research evidence for provenance, freshness, units, conflicts, and readiness before analysis, when a report is blocked/partial, during peer review, or when a material claim is challenged.
+---
+
 # Skill: Evidence Audit
 
 ## When to use
